@@ -3,6 +3,15 @@
 > 규칙: 상위 `C:\AI Projects\AGENTS.md`. 최신 항목이 위, 한국어. 이 저장소는 **공개**(GitHub `leftdrawer/fengshui_compass`)이므로 개인정보·비밀값·손님 이야기를 적지 않는다.
 
 
+## 2026-11-30 — 기록 보충: 11-28 커밋 3개 (정렬·한글 줄바꿈·버튼 대비)
+
+- 무엇: 11-28에 기록 없이 들어간 Grok Bot 커밋 3개를 뒤늦게 적는다. 이미 push·GitHub Pages 배포된 상태다.
+  - `5c4071c` 안내 창 강조 문단의 왼쪽 안쪽 여백 15→11px. 아래 단계 카드 글줄과 4px 어긋나 있었다(pritamux/gridlines 정렬 점검, MIT © Pritam Paul). 색·구조 그대로.
+  - `3528e81` 한글 어절 줄바꿈: 본문 `word-break: keep-all`·`text-wrap: pretty`, 되돌리기 버튼 `white-space: nowrap`(hanmariyang/giting-skills의 hangul-wrap 규칙).
+  - `c891df4` 밝은 테마의 '전문 해설' 버튼 글자 대비 4.32→4.94:1(Nutlope/hallmark 점검).
+- 관련 파일: `compass.html`, `compass-mobile.html`, `index.html`, `src/astryx-bridge.css`
+- 작업자: Grok Bot (은호당님 승인 '1부터 12까지 전부', 주간 점검 11-30 적용. 백업: `C:\Users\phlog\ai-audit\backups\20261130-1035-weekly\`)
+
 ## 2026-11-28 — 탭 선택 표시 미끄러짐·안내 창 자리 잡기 (eunho-fx-plus)
 
 - 무엇: 도구 종류 탭(`#toolGroups .tool-tabs`)과 평면도 조정 탭(`#planControlGroups`)의 선택 표시가 앞 칸에서 새 칸으로 미끄러진다(EasyUI Animated Tabs·Morphin Tabs). 사용 안내·평면도 안내·잠금 창은 열릴 때 0.94→1.02→1로 살짝 넘쳤다가 자리 잡는다(EasyUI SettleModal). 색은 원래 선택 색 그대로, 계산 엔진·센서·저장 로직은 그대로.
