@@ -207,6 +207,25 @@ input, select, textarea { caret-color: var(--gold, var(--color-accent)); }
 :where(pre,code,kbd,samp){overflow-wrap:anywhere;}
 /* 문장형 span·버튼(어절 사이 공백 있음, 넘침 재확인함) */
 :where(.quick-contrast span,.tour-help-note span,.guide-role-buttons button,.plan-button){word-break:keep-all;overflow-wrap:break-word;}
+/* 단계 이름·짧은 눈썹. :where가 아니라 요소 선택자라 모바일 하단 막대의 overflow-wrap:anywhere보다 뒤에 적용된다. */
+.experience-nav button,
+.mobile-step-nav button,
+.experience-nav button span,
+.mobile-step-nav button span,
+.explainable-insight-eyebrow,
+.star-map-intro,
+.period-name{word-break:keep-all;overflow-wrap:break-word;}
+.experience-nav button span,
+.mobile-step-nav button span{min-width:0;}
+.period-name{white-space:nowrap;}
+/* 701–920px 두 열에서 '9운'과 연도 범위가 한 줄을 넘치면 카드(overflow:hidden)에 잘렸다. 연도는 다음 줄로 내린다. */
+@media (min-width:701px) and (max-width:920px){
+  .period-heading{flex-wrap:wrap;row-gap:0;}
+  .period-heading h1{min-width:max-content;}
+  /* 두 열의 궁반 칸에서는 방향 안내 두 문장이 한 줄에 나란히 있으면 잘리거나 글자 중간에서 끊긴다. */
+  .star-map-intro{display:block;text-align:center;}
+  .star-map-intro span{display:block;}
+}
 /* 짧은 묶음만 nowrap: 토스트의 '되돌리기' */
 #actionToastUndo{white-space:nowrap;}
 /* hallmark Floor 40 (대비): '전문 해설' 버튼 글자 4.32:1 → 4.94:1. 밝은 테마만, 같은 주황을 잉크 쪽으로 8% */

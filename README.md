@@ -23,6 +23,14 @@ node scripts/check-iching.mjs
 node scripts/check-engine.mjs
 ```
 
+데스크톱·모바일의 첫 화면, 사용 안내, 궁반을 360·390·430·768·1024px에서 비교하려면 Playwright가 필요합니다. 기준 이미지는 Linux Chromium으로 찍혀 있고, GitHub Actions의 `visual` 워크플로가 같은 브라우저로 맞춥니다.
+
+```bash
+npm ci
+npx playwright install --with-deps chromium
+npm run test:visual
+```
+
 > 파일을 직접 더블클릭(`file://`)으로 열면 모듈 동적 로딩이 막힐 수 있으니, 위처럼 정적 서버로 여는 것을 권장합니다.
 
 ## 주요 기능 (7단계 흐름)
