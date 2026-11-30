@@ -15,6 +15,10 @@ export default defineConfig({
       animations: 'disabled',
       caret: 'hide',
       scale: 'css',
+      // 한글은 Pretendard로 같게 그려진다. 한자(궁반 숫자·24산·안내의 飛·宮)는
+      // 시스템 글꼴로 떨어져, 이 환경과 GitHub Actions의 픽셀이 최대 약 0.28% 달랐다.
+      // 0.5%까지는 그 가장자리 차이로 보고, 줄이 통째로 바뀌는 레이아웃 차이는 그대로 실패한다.
+      maxDiffPixelRatio: 0.005,
     },
   },
   reporter: process.env.CI ? [['html', { open: 'never' }], ['github'], ['list']] : 'list',

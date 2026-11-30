@@ -5,7 +5,7 @@
 
 ## 2026-11-30 — 주요 화면 Playwright 시각 회귀와 좁은 칸 줄바꿈
 
-- 무엇: 데스크톱·모바일의 첫 화면, 사용 안내, 궁반을 휴대폰·태블릿 너비(360·390·430·768·1024)에서 찍어 기준 이미지로 두고, GitHub Actions에서 같은 Linux Chromium으로 비교한다. 날짜와 오늘의 괘, 첫 방문 안내는 테스트 안에서만 고정한다.
+- 무엇: 데스크톱·모바일의 첫 화면, 사용 안내, 궁반을 휴대폰·태블릿 너비(360·390·430·768·1024)에서 찍어 기준 이미지로 두고, GitHub Actions에서 같은 Linux Chromium으로 비교한다. 날짜와 오늘의 괘, 첫 방문 안내는 테스트 안에서만 고정한다. 한자가 시스템 글꼴로 그려져 생기는 가장자리 차이는 화면의 0.5%까지 허용한다.
 - 기준을 찍으며 고친 것: 701–920px 일곱 칸 단계 이름과 모바일 하단 단계 막대가 단어 중간(`보기`→`보`/`기`)에서 끊기던 것. 같은 너비의 두 열에서 `9운`과 연도 범위가 한 줄을 넘어 카드에 잘리던 것(연도는 다음 줄). 궁반 위 방향 안내 두 문장이 나란히 놓여 잘리던 것(문장을 위아래로).
 - 관련 파일: `tests/visual/main-screens.spec.mjs`, `playwright.config.mjs`, `.github/workflows/visual.yml`, `src/astryx-bridge.css`, `compass.html`, `compass-mobile.html`, `index.html`
 - 작업자: Cursor Cloud Agent
