@@ -3,6 +3,16 @@
 > 규칙: 상위 `C:\AI Projects\AGENTS.md`. 최신 항목이 위, 한국어. 이 저장소는 **공개**(GitHub `leftdrawer/fengshui_compass`)이므로 개인정보·비밀값·손님 이야기를 적지 않는다.
 
 
+## 2026-12-01 — gemini-frontend-design 9차 글자·카드 정리
+
+- 무엇: google-gemini/demolab `gemini-frontend-design` 규칙(Apache-2.0)으로 `compass.html`·`compass-mobile.html`·`index.html`·`src/astryx-bridge.css`·`src/iching-circle.css`의 글자 크기 526곳을 13px(.8125rem)·14px·16px·20px 단계로 맞췄다(1.5rem 이상 제목과 궁반·성반·나침반 도형 라벨은 그대로). 글자 토큰도 2xs·xs·sm 13px, lg 16px, xl 20px로 덮어썼다. 카드 안 카드(설명 카드)는 테두리·그림자를 빼되 위쪽 2px 상태색(빨강·금색)은 남겼다. 주역 칩은 '·'로 잇는 글자로, 눈썹 글자 자간은 0. 13px로 커진 모바일 7단계 막대는 줄바꿈 대신 가로로 밀고, 지금 단계가 보이게 스크롤한다(`compass-app.js`). 전환 7곳을 240ms 이하 ease-out으로. 센서 반응 전환(72ms·90ms)과 eunho-fx는 그대로.
+- 왜: 은호당님 지시(12-01, "제미나이 스킬을 바탕으로 모두 과감하게 적용해도 돼"). 풍수 계산·문구·상태색 의미는 그대로.
+- 커밋: `2d5b19a`(변경), `356cdf9`(상태색 테두리 복원), `1127bc3`(기준 그림 30장, CI run 46624306926 결과물). PR #9 → `1a05c04`(12-01 19:25 KST 병합). CI 통과 run 46625663154·46625671886, main visual 46626356915.
+- 배포: GitHub Pages(pages-build-deployment run 46626352916 성공). 공개 `astryx-bridge.css` 해시 일치, 1440·390 화면을 공개 주소에서 확인했다. 캐시 무효화 `?v=141`(bridge), `?v=138`.
+- 남은 일: 모바일 em 기반 h2(21.6px)와 `.axis strong`(14.6px)은 단계 밖으로 남음. 1024px 두 번째 단계 카드의 좁은 칸 줄바꿈은 이전부터 있던 것. 'draft'·'현공비성 아님' 상태 표지는 의미가 있어 남겼다.
+- 관련 파일: 위 다섯 파일, `src/compass-app.js`, `tests/visual/baselines/`
+- 작업자: Grok Bot (백업: `C:\Users\phlog\ai-audit\backups\20261201-1825-round9b\`)
+
 ## 2026-11-30 — 주요 화면 Playwright 시각 회귀와 좁은 칸 줄바꿈
 
 - 무엇: 데스크톱·모바일의 첫 화면, 사용 안내, 궁반을 휴대폰·태블릿 너비(360·390·430·768·1024)에서 찍어 기준 이미지로 두고, GitHub Actions에서 같은 Linux Chromium으로 비교한다. 날짜와 오늘의 괘, 첫 방문 안내는 테스트 안에서만 고정한다. 한자가 시스템 글꼴로 그려져 생기는 가장자리 차이는 화면의 0.5%까지 허용한다.
