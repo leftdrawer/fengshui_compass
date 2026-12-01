@@ -3,27 +3,27 @@
 .iching-kicker{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
 .iching-kicker p{margin:0}
 .iching-daily h2,.iching-house h3,.iching-palaces h3,.iching-dialog h2{margin:0;letter-spacing:-.02em}
-.iching-lead,.iching-note,.iching-credit{color:var(--muted);font-size:.82rem;line-height:1.55}
+.iching-lead,.iching-note,.iching-credit{color:var(--muted);font-size:.8125rem;line-height:1.55}
 .iching-lead{margin:4px 0 12px}
 .iching-note{margin:6px 0 0}
 .iching-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .iching-panel{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface-soft,color-mix(in srgb,var(--bg) 58%,var(--card)))}
-.iching-panel h3{margin:0 0 6px;font-size:1.05rem}
-.iching-name{margin:0;font-size:1.35rem;font-weight:850;letter-spacing:-.03em;line-height:1.25}
-.iching-name small{display:block;margin-top:2px;color:var(--muted);font-size:.78rem;font-weight:700}
+.iching-panel h3{margin:0 0 6px;font-size:1rem}
+.iching-name{margin:0;font-size:1.25rem;font-weight:850;letter-spacing:-.03em;line-height:1.25}
+.iching-name small{display:block;margin-top:2px;color:var(--muted);font-size:.8125rem;font-weight:700}
 .iching-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.iching-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--jade) 12%,transparent);color:var(--ink);font-size:.72rem;font-weight:800}
+.iching-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--jade) 12%,transparent);color:var(--ink);font-size:.8125rem;font-weight:800}
 .iching-chip.quiet{background:color-mix(in srgb,var(--gold) 14%,transparent)}
-.iching-draft{display:inline-flex;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);font-size:.68rem;font-weight:850;letter-spacing:.04em}
+.iching-draft{display:inline-flex;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);font-size:.8125rem;font-weight:850;letter-spacing:.04em}
 .iching-text{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .iching-original{font-weight:750;color:var(--ink)}
-.iching-label{display:block;margin-top:8px;color:var(--gold);font-size:.72rem;font-weight:850}
+.iching-label{display:block;margin-top:8px;color:var(--gold);font-size:.8125rem;font-weight:850}
 .iching-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .iching-button{min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--jade);padding:8px 12px;font-weight:800;cursor:pointer}
 .iching-button.solid{border-color:var(--jade);background:var(--jade);color:var(--accent-ink)}
 .iching-credit{margin:10px 0 0}
 .iching-credit a{color:var(--jade);text-decoration:underline;text-underline-offset:2px}
-.iching-status{margin:8px 0 0;color:var(--muted);font-size:.84rem}
+.iching-status{margin:8px 0 0;color:var(--muted);font-size:.875rem}
 .iching-ring-toggle{margin:2px auto 8px}
 .iching-ring-layouts{display:flex;justify-content:center;gap:6px;margin:0 auto 8px}
 .iching-ring-layouts button{min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:7px 12px;font-weight:800;cursor:pointer}
@@ -37,7 +37,7 @@
 .iching-ring-glyph{fill:var(--ink);font-weight:800;font-family:var(--font-family-body),"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;stroke:var(--card);stroke-width:.8px;paint-order:stroke}
 .iching-house,.iching-palaces{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .iching-house-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.iching-supplement{display:inline-flex;flex:0 0 auto;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font-size:.72rem;font-weight:850}
+.iching-supplement{display:inline-flex;flex:0 0 auto;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);font-size:.8125rem;font-weight:850}
 .iching-stack{margin:8px 0;font-weight:800}
 .iching-palace-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .iching-palace-card{padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface-soft,color-mix(in srgb,var(--bg) 58%,var(--card)))}
@@ -48,11 +48,11 @@
 .iching-palace-card h4{margin:0;font-size:1rem}
 .iching-palace-card button.linkish{border:0;background:transparent;padding:0;color:var(--jade);font-weight:850;cursor:pointer;text-align:left}
 .iching-facts{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:8px 0;padding:0;list-style:none}
-.iching-facts span{color:var(--muted);font-size:.74rem}
+.iching-facts span{color:var(--muted);font-size:.8125rem}
 .iching-facts b{font-weight:750}
 .iching-quote{margin:8px 0;padding:8px 10px;border-left:3px solid var(--gold);border-radius:8px;background:color-mix(in srgb,var(--gold) 8%,transparent)}
 .iching-quote p{margin:2px 0}
-.iching-center-note{grid-column:1/-1;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--muted);font-size:.8rem}
+.iching-center-note{grid-column:1/-1;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--muted);font-size:.8125rem}
 .iching-attach{margin:0 0 12px;padding:12px;border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--gold) 7%,transparent)}
 .iching-attach p{margin:4px 0}
 .iching-dialog{width:min(720px,calc(100% - 24px));max-height:min(86dvh,860px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink)}
@@ -65,7 +65,7 @@
 @media(max-width:700px){
   .iching-split,.iching-palace-grid{grid-template-columns:1fr}
   .iching-daily{padding:14px}
-  .iching-name{font-size:1.2rem}
+  .iching-name{font-size:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){
   .iching-dialog{scroll-behavior:auto}
