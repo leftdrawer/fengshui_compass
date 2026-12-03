@@ -78,6 +78,7 @@ async function openCompass(page, path, viewport) {
     if (!grid || !beam || grid.classList.contains('fx-develop') || grid.classList.contains('fx-dev-wait')) return false;
     return !beam.classList.contains('is-on');
   });
+  expect(await page.locator('#instrument').evaluate(instrument=>{const panel=instrument.getBoundingClientRect();return [...instrument.querySelectorAll('.mountain')].every(node=>{const r=node.getBoundingClientRect();return r.left>=panel.left&&r.right<=panel.right;});}),'24산 라벨이 나침반 패널 안에 있어야 합니다').toBe(true);
 }
 
 async function shoot(page, name) {
