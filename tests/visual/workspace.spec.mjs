@@ -53,6 +53,12 @@ test('backup replaces atomically and retains the previous collection',async({pag
 test('transaction failure does not replace stored data',async({page})=>{
   await open(page);const result=await page.evaluate(async()=>{const db=await EunhoWorkspaceStore.open();const before=await db.read();let failed=false;try{await db.mutate(s=>{s.cases.push({id:'should-not-commit'});throw Error('synthetic abort');});}catch{failed=true;}return {failed,before,after:await db.read()};});expect(result.failed).toBe(true);expect(result.after).toEqual(result.before);
 });
+test('mobile step tracking never scrolls the page back to the navigation strip',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await open(page);await page.locator('#chartStep').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}));await page.waitForTimeout(400);await expect.poll(()=>page.locator('#chartStep').evaluate(n=>Math.abs(n.getBoundingClientRect().top))).toBeLessThan(160);
+});
+test('mobile entry keeps the seven analysis steps reachable',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await open(page,'/compass-mobile.html?force=mobile');await expect(page.locator('.experience-nav')).toBeVisible();await expect(page.locator('.experience-nav button')).toHaveCount(7);
+});
 test('whole backups larger than the Chartcast file limit can be restored',async({page})=>{
   await open(page);await nav(page,'자료 교환');const backup=await state(page);backup.syntheticPadding='x'.repeat(31*1024*1024);await page.getByLabel('복원할 은호당 백업 JSON').setInputFiles(file(backup));await page.getByRole('button',{name:'백업 복원 검토'}).click();await expect(page.locator('#ws-review')).toBeVisible();await page.getByRole('button',{name:'검토한 자료 반영'}).click();await expect(page.locator('#workspace-analysis')).toBeVisible();await expect.poll(()=>page.evaluate(async()=>{const s=await EunhoWorkspaceStore.open();return (await s.read()).syntheticPadding?.length;})).toBe(31*1024*1024);
 });

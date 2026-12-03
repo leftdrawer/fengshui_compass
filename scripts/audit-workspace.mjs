@@ -3,12 +3,13 @@
 import {chromium} from '@playwright/test';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const probe=process.argv[2]?await readFile(process.argv[2],'utf8'):null;
-const out='.gridlines';await mkdir(out,{recursive:true});
+const prefix=process.argv[3]==='mobile'?'mobile-':'';
+const out=prefix?'.gridlines/mobile':'.gridlines';await mkdir(out,{recursive:true});
 const browser=await chromium.launch();const results=[];
 for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900},locale:'ko-KR',timezoneId:'Asia/Seoul',reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://127.0.0.1:4173/compass.html?force=desktop');await page.locator('#ws-status').filter({hasText:'브라우저'}).waitFor();await page.evaluate(()=>document.fonts.ready);
+  await page.goto(prefix?'http://127.0.0.1:4173/compass-mobile.html?force=mobile':'http://127.0.0.1:4173/compass.html?force=desktop');await page.locator('#ws-status').filter({hasText:'브라우저'}).waitFor();await page.evaluate(()=>document.fonts.ready);
   async function capture(name,selector){
     await page.waitForFunction(()=>!document.body.classList.contains('ws-busy'));
     await page.evaluate(()=>document.querySelectorAll('[data-gridline]').forEach(n=>n.remove()));

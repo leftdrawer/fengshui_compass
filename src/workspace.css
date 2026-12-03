@@ -1,5 +1,7 @@
 /* Astryx Neutral workspace. Shared rail, content and control guides. */
 :root{--ws-gutter:var(--spacing-8);--ws-gap:var(--spacing-6);--ws-inset:var(--spacing-6);--ws-rail:10rem;--ws-control:3rem}
+html.workspace-ready{font-size:16px;scroll-padding-top:var(--spacing-6)}
+.has-workspace .top-guide{display:inline-flex}
 [hidden]{display:none!important}
 body.has-workspace{background:var(--bg)}
 .has-workspace .shell{width:min(100%,100rem);padding:var(--spacing-4) var(--ws-gutter) var(--spacing-8)}
@@ -46,6 +48,7 @@ body.has-workspace{background:var(--bg)}
 .ws-analysis .step2-summary .base-score-copy{min-width:0;padding:var(--spacing-3);height:auto}
 .ws-analysis .step2-summary .base-score-rank{width:auto;margin-top:var(--spacing-3);padding-top:var(--spacing-3)}
 .ws-analysis .step2-summary .base-score-rank span{white-space:normal}
+.ws-analysis .step2-summary .base-score-rank strong{font-size:1rem}
 .ws-analysis .step2-summary .house-axis-summary p{display:block;white-space:normal}
 .ws-study{max-width:70rem}
 .ws-study #ichingHouse,.ws-study #ichingPalaces{padding:var(--ws-inset);margin-block:var(--spacing-6);border:1px solid var(--line);border-radius:var(--radius-container);background:var(--card)}
@@ -100,4 +103,9 @@ body.has-workspace{background:var(--bg)}
 @media(max-width:1199px){.ws-analysis .layout{grid-template-columns:1fr}.ws-exchange-grid{grid-template-columns:1fr}.ws-cases-grid{grid-template-columns:minmax(11rem,.7fr) minmax(0,1.3fr)}.ws-form-grid{grid-template-columns:1fr}}
 @media(max-width:760px){:root{--ws-gutter:var(--spacing-4);--ws-gap:var(--spacing-4);--ws-inset:var(--spacing-4)}.has-workspace .shell{padding-top:var(--spacing-3)}.has-workspace .top{margin-bottom:var(--spacing-3);gap:var(--spacing-2)}.has-workspace .top .plain-url,.has-workspace .view-switch-link{display:none}.has-workspace .top-guide{display:inline-flex;font-size:var(--text-supporting-size)}.ws-frame{grid-template-columns:minmax(0,1fr);gap:var(--spacing-4)}.ws-nav{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--spacing-1);border-bottom:1px solid var(--line);padding-bottom:var(--spacing-3)}.ws-nav .ws-button{justify-content:center;padding:var(--spacing-2) var(--spacing-1);font-size:var(--text-supporting-size);text-align:center}.ws-context-bar{flex-wrap:wrap}.ws-context{flex:1 1 100%}.ws-actions{width:100%}.ws-actions>.ws-button{flex:1}.ws-page-head,.ws-analysis-title{margin-block:var(--spacing-5)}.ws-analysis .experience-nav{flex-wrap:nowrap;overflow:auto;padding-bottom:var(--spacing-3);margin-bottom:var(--spacing-4)}.ws-analysis .experience-nav button{min-width:auto}.ws-cases-grid{grid-template-columns:1fr}.ws-case-list{max-height:22rem;overflow:auto}.ws-editor{border-inline-start:0;border-top:1px solid var(--line);padding:var(--spacing-5) 0 0}.ws-case-toolbar{align-items:stretch;flex-direction:column}.ws-case-toolbar>.ws-button{align-self:start}.ws-add-home{flex-wrap:wrap}.ws-add-home .ws-field{flex:1 1 100%}.ws-home-row{flex-wrap:wrap}.ws-dialog{width:calc(100% - 2 * var(--ws-gutter));max-height:calc(100dvh - 2 * var(--ws-gutter))}.ws-dialog-actions .ws-button{flex:1}.has-workspace .site-footer{margin-inline-start:0}.ws-analysis .compass-wrap{width:min(100%,340px)}}
 @media(prefers-reduced-motion:reduce){.ws-button{transition:none}}
+@media(max-width:760px){html.workspace-ready{scroll-padding-top:5rem}}
+/* Both entry URLs use the same workspace guides, overriding the old mobile-only shell. */
+.has-workspace .shell{padding-inline:var(--ws-gutter)!important;padding-block-end:var(--spacing-8)!important}
+.ws-analysis .experience-nav{display:flex!important}
+.ws-analysis .instrument,.ws-analysis .chart-card,.ws-analysis .workspace,.ws-analysis .home-score,.ws-analysis .analysis,.ws-analysis .dual-star{padding:var(--ws-inset)!important}
 @media(max-width:760px){.ws-nav{position:sticky;top:0;z-index:910;background:var(--bg);padding-top:var(--spacing-2);align-self:start}.ws-context{display:flex;align-items:baseline;gap:var(--spacing-3)}.ws-context-label{flex-shrink:0}.ws-page-head,.ws-analysis-title{margin-block:var(--spacing-4)}}

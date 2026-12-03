@@ -17,6 +17,7 @@
   function rememberActive(caseId,propertyId){try{sessionStorage.setItem('eunhodang-active-work',JSON.stringify({caseId,propertyId}));}catch{/* 저장이 차단되면 마지막 전역 선택을 사용한다. */}}
   function fingerprint(s,id){const c=s.cases.find(x=>x.id===id);return c?JSON.stringify({title:c.title,note:c.note,tags:c.tags,personIds:c.personIds,people:c.personIds.map(id=>s.people.find(p=>p.id===id))}):null;}
   async function prepare(){
+    document.documentElement.classList.add('workspace-ready');
     let snapshot=legacy||{version:1,values:{}};
     try{if(legacyError)throw legacyError;store=await root.EunhoWorkspaceStore.open();state=await store.read();if(!state.migration)state=await store.mutate(s=>M.migrateLegacy(s,snapshot));activeCase=state.activeCaseId;activeProperty=state.activePropertyId;try{const tab=JSON.parse(sessionStorage.getItem('eunhodang-active-work'));if(tab&&state.cases.some(c=>c.id===tab.caseId&&c.propertyIds.includes(tab.propertyId))){activeCase=tab.caseId;activeProperty=tab.propertyId;}}catch{/* 첫 방문 */}rememberActive(activeCase,activeProperty);const property=state.properties.find(p=>p.id===activeProperty);if(property)snapshot=property.snapshot;activeStamp=property?.updatedAt;}
     catch(e){prepareError=e;state=M.emptyState();snapshot={version:1,values:{}};}

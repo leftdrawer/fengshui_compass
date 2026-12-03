@@ -101,7 +101,7 @@ test.describe('주요 화면', () => {
 
       test(`${screen.id} 사용 안내 ${viewport.width}`, async ({ page }) => {
         await openCompass(page, screen.path, viewport);
-        await page.locator('#openGuide').evaluate((button) => button.click());
+        await page.locator('#openGuide').click();
         await expect(page.locator('#guideDialog')).toBeVisible();
         await expect(page.locator('#guideTitle')).toHaveText('7단계로 주택 분석 완료');
         await expect(page.locator('#guideContent .tour-card')).toHaveCount(7);
@@ -111,6 +111,7 @@ test.describe('주요 화면', () => {
       test(`${screen.id} 궁반 ${viewport.width}`, async ({ page }) => {
         await openCompass(page, screen.path, viewport);
         await page.locator('#chartStep').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        await expect.poll(()=>page.locator('#chartStep').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(160);
         await expect(page.locator('#chartTitle')).toContainText('午산子향');
         await expect(page.locator('#starGrid .palace')).toHaveCount(9);
         await shoot(page, `${name}-chart`);
