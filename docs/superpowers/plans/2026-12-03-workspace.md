@@ -59,4 +59,4 @@
 - [x] 기존 계산·주역·DOM 검사, 새 모델·저장·동작 검사.
 - [x] Gridlines 정렬, Impeccable·Giting 검사. 기존 구조 예외는 문서화하고 새 화면의 결함 수정.
 - [x] fresh reviewer의 전체 diff 검토와 중요한 문제 수정.
-- [ ] 승인 범위 구현·미검증 항목을 기록하고 main에 fast-forward, push, 공개 페이지의 새 파일/화면 확인.
+- [x] 승인 범위 구현·미검증 항목을 기록하고 main에 fast-forward, push, 공개 페이지의 새 파일/화면 확인.

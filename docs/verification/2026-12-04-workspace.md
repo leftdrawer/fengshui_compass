@@ -35,4 +35,6 @@ Giting `slop_check.mjs`는 두 HTML에서 G1~G5 통과, 기존 분석 영역의 
 - 실물 휴대폰 방향 센서·정확도, 실제 상담 자료, VoiceOver/NVDA, 운영체제 파일 선택 창과 브라우저 자체 native select 팝업의 픽셀 정렬.
 - 두 풍수 저장본 나란히 비교는 승인 설계의 확장 항목이며 후속으로 남긴다. 주택 전환은 저장 후 페이지를 한 번 다시 연다.
 
-최종 CI/배포 결과는 `RESULT.md`와 후속 변경 이력에 기록한다.
+최종 검증: 코드 `c80fe7e`, 화면 기준 포함 `c7b3612`. Windows 51개 통과. Linux [기준 생성](https://github.com/leftdrawer/fengshui_compass/actions/runs/47140594309)과 [일반 비교](https://github.com/leftdrawer/fengshui_compass/actions/runs/47141242219) 모두 통과. 두 URL의 1440/390px 패널·오버레이 64개 캡처에 가로 넘침과 실행 오류가 없었다.
+
+main fast-forward·push와 GitHub Pages built를 확인했다. 공개 PC 1440px·모바일 390px에서 네 패널씩 열었고 오류·넘침 0, HTML/CSS/JS 핵심 파일 7개의 줄바꿈 정규화 SHA-256 일치를 확인했다. 원본 프로젝트의 `.gridlines/2026-12-04-workspace/live/verification.json`과 PNG에 증거를 보관한다.
