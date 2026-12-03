@@ -37,6 +37,7 @@ body.has-workspace{background:var(--bg)}
 .ws-analysis .layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--ws-gap)}
 .ws-analysis .instrument{position:static;min-width:0}
 .ws-analysis .compass-wrap{width:min(100%,340px)}
+.ws-analysis .mountain-radius-probe{height:min(var(--r),calc(50% - var(--spacing-4)))}
 .ws-analysis .card{box-shadow:none}
 .ws-analysis .instrument,.ws-analysis .chart-card,.ws-analysis .workspace,.ws-analysis .home-score,.ws-analysis .analysis,.ws-analysis .dual-star{padding:var(--ws-inset)}
 .ws-analysis .period-heading{flex-wrap:wrap}
