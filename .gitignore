@@ -14,3 +14,7 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+.superpowers/
+.gridlines/
+.impeccable/review/
+tests/visual/baselines/*-win32.png

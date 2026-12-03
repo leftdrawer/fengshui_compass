@@ -472,11 +472,12 @@
   </style>
   <style>.fn-mark{font-size:.68em;font-weight:650;color:var(--muted,#6A6A72);margin-left:1px;line-height:0;position:relative;top:-.35em}.fn-list{list-style:none;margin:12px 0 0;padding:8px 0 0;border-top:1px solid var(--line,#E0E0E4);color:var(--muted,#6A6A72);font-size:.8125rem;line-height:1.5}.fn-list li{margin:1px 0}</style>
 <link rel="stylesheet" href="./src/astryx-bridge.css?v=141">
+<link rel="stylesheet" href="./src/workspace.css?v=1">
 </head>
 <body>
   <script>
     (()=>{
-      const moduleSources=['./src/term-footnotes.js?v=136','./src/xuankong-engine.js?v=136','./src/xuankong-temporal.js?v=136','./src/xuankong-beginner-guide.js?v=136','./src/xuankong-onboarding.js?v=136','./src/xuankong-direction-semantics.js?v=136','./src/xuankong-home-advisor.js?v=136','./src/xuankong-goal-directions.js?v=136','./src/xuankong-s-core.js?v=136','./src/xuankong-explanations.js?v=136','./src/compass-professional-data.js?v=136','./src/dual-star-guidance.js?v=136','./src/verse-explanations.js?v=136','./src/placement-advice-engine.js?v=136','./src/orientation-helper.js?v=136','./src/iching-circle.js?v=136','./src/iching-circle-ui.js?v=136'];
+      const moduleSources=['./src/workspace-model.js?v=1','./src/workspace-store.js?v=1','./src/workspace-ui.js?v=1','./src/term-footnotes.js?v=136','./src/xuankong-engine.js?v=136','./src/xuankong-temporal.js?v=136','./src/xuankong-beginner-guide.js?v=136','./src/xuankong-onboarding.js?v=136','./src/xuankong-direction-semantics.js?v=136','./src/xuankong-home-advisor.js?v=136','./src/xuankong-goal-directions.js?v=136','./src/xuankong-s-core.js?v=136','./src/xuankong-explanations.js?v=136','./src/compass-professional-data.js?v=136','./src/dual-star-guidance.js?v=136','./src/verse-explanations.js?v=136','./src/placement-advice-engine.js?v=136','./src/orientation-helper.js?v=136','./src/iching-circle.js?v=136','./src/iching-circle-ui.js?v=136'];
       const loadScript=src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(new Error(`불러오지 못했습니다: ${src}`));document.body.append(script)});
       let appLoadPromise=null;
       const loadMainApp=()=>appLoadPromise||(appLoadPromise=(async()=>{
@@ -485,7 +486,9 @@
         for(const src of moduleSources)await loadScript(src);
         const source=document.getElementById('shadoAppSource'),sourceUrl=source?.dataset.src;
         if(!sourceUrl)throw new Error('메인 프로그램 소스를 찾을 수 없습니다');
+        await window.EunhoWorkspace.prepare();
         await loadScript(sourceUrl);source.remove();
+        await window.EunhoWorkspace.start();
         performance.mark('shado-main-app-interactive');
         performance.measure('shado-main-app-load','shado-main-app-load-start','shado-main-app-interactive');
       })().catch(reason=>{console.error(reason);showLoadFailure();throw reason}));
@@ -608,7 +611,7 @@
   <dialog class="guide-dialog" id="guideDialog" aria-labelledby="guideTitle"><div class="guide-wrap"><div class="guide-head"><div class="guide-title"><div><p class="eyebrow" id="guideEyebrow">사용 안내</p><h2 id="guideTitle">이 단계는 어떻게 쓰나요?</h2></div></div><button class="guide-close" id="guideClose" type="button" aria-label="사용 안내 닫기">×</button></div><p class="guide-lead" id="guideLead"></p><div class="guide-content" id="guideContent"></div><div class="guide-role hidden" id="guideRole"><p>결과를 어떻게 보고 싶으세요?</p><div class="guide-role-buttons"><button type="button" data-user-mode="beginner">일반 사용자입니다</button><button type="button" data-user-mode="learner">풍수를 배우는 사람입니다</button></div></div><div class="guide-actions"><button class="secondary hidden" id="guideLater" type="button">건너뛰기</button><button class="primary" id="guideDone" type="button">알겠습니다</button></div></div></dialog>
   <dialog class="guide-dialog plan-guide-dialog" id="planGuideDialog" aria-labelledby="planGuideTitle"><div class="guide-wrap"><div class="guide-head"><div><p class="eyebrow">보조 설명</p><h2 id="planGuideTitle">평면도를 표시하기 편한 위치로 맞추기</h2></div><button class="guide-close" id="planGuideClose" type="button" aria-label="평면도 설명 닫기">×</button></div><div class="tutorial-sequence compact"><article class="tutorial-step"><b class="tutorial-symbol">①</b><div><strong>먼저 방향을 맞추세요</strong><p>방향은 언제나 이미지가 꽉 찼는지보다 중요합니다.</p></div></article><article class="tutorial-step"><b class="tutorial-symbol">②</b><div><strong>그다음 위치와 크기를 조정하세요</strong><p>방을 알아보기 쉬우면 됩니다. 집을 정사각형으로 늘릴 필요는 없습니다.</p></div></article><article class="tutorial-step"><b class="tutorial-symbol">③</b><div><strong>마지막으로 방 방위를 확인하세요</strong><p>X/Y 확대·축소는 조작 보조일 뿐이니, 꽉 채우려고 방향을 잘못 표시하지 마세요.</p></div></article></div><div class="guide-warning">판독은 마지막에 표시한 방위를 사용하며, 이미지를 변형한 비율은 사용하지 않습니다.</div><div class="guide-actions"><button class="primary" id="planGuideDone" type="button">알겠습니다</button></div></div></dialog>
   <dialog id="lockDialog" aria-labelledby="lockDialogTitle"><h2 id="lockDialogTitle">먼저 방향을 끝내세요</h2><p id="lockPrompt">현재 방향을 사용하면 방 배치를 시작할 수 있습니다.</p><div class="dialog-actions"><button class="secondary" id="keepMeasuring">조정으로 돌아가기</button><button class="primary" id="confirmLock">현재 방향 사용</button></div></dialog>
-  <script type="text/plain" id="shadoAppSource" data-src="./src/compass-app.js?v=138"></script>
+  <script type="text/plain" id="shadoAppSource" data-src="./src/compass-app.js?v=142"></script>
 <!-- eunho-fx: libraries.dev 효과(Border beam·Liquid metal·Image generation·Gooey·Distortion waves·Magnetic UI·Thinking orbs)를 React 없이 옮긴 것. 원작 MIT © Jakub Antalik -->
 <style id="eunho-fx-css">/*! eunho-fx 1.0 — 은호당 페이지 공용 효과 (vanilla CSS/JS)
  * libraries.dev 의 Border beam · Liquid metal · Image generation · Gooey · Distortion waves · Magnetic UI ·

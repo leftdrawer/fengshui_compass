@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      refresh_baselines:
+        description: Generate Linux reference images for review
+        type: boolean
+        default: false
 
 jobs:
   visual:
@@ -17,7 +22,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: npm test
       - run: npm run test:visual
+        if: ${{ !inputs.refresh_baselines }}
+      - run: npm run test:visual:update
+        if: ${{ inputs.refresh_baselines }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.refresh_baselines }}
+        with:
+          name: reviewed-linux-baselines
+          path: tests/visual/baselines/*linux.png
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

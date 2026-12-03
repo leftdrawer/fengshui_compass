@@ -9,6 +9,7 @@ import { expect, test } from '@playwright/test';
  */
 
 const VIEWPORTS = [
+  { width: 1440, height: 900 },
   { width: 360, height: 800 },
   { width: 390, height: 844 },
   { width: 430, height: 932 },
@@ -48,6 +49,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function openCompass(page, path, viewport) {
+  page.on('pageerror',error=>console.error(`App runtime error: ${error.message}`));
   await page.setViewportSize(viewport);
   await page.goto(path, { waitUntil: 'domcontentloaded' });
   await page.evaluate(async () => {
@@ -66,6 +68,7 @@ async function openCompass(page, path, viewport) {
   );
   expect(fontReady, 'Pretendard 글꼴이 로드되어야 기준 이미지가 같습니다').toBe(true);
   await expect(page.locator('#starGrid .palace')).toHaveCount(9);
+  await expect(page.locator('#workspace-analysis')).toBeVisible();
   await expect(page.locator('#mountainLabels .mountain')).toHaveCount(24);
   await expect(page.locator('#sitting')).toHaveText('남（午）');
   await expect(page.locator('#facing')).toHaveText('북（子）');
