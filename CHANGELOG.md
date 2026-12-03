@@ -3,6 +3,17 @@
 > 규칙: 상위 `C:\AI Projects\AGENTS.md`. 최신 항목이 위, 한국어. 이 저장소는 **공개**(GitHub `leftdrawer/fengshui_compass`)이므로 개인정보·비밀값·손님 이야기를 적지 않는다.
 
 
+## 2026-12-03 — 디자인 개선·만상유서 통합 조사와 설계 초안
+
+- 사용자 요청: 기존 디자인을 개선하고 만상유서(萬象有序)의 기능을 이식하거나 통합해 함께 사용. 원작자의 사용·이식 허락을 받았으며 소스는 아직 없다고 확인했다.
+- 조사: 공식 변환기에서 가상 사례 1건의 schemaVersion 5 JSON 생성·다운로드를 확인했다. 인물 입력 자료 교환 형식이며 계산된 명반을 이식하는 형식으로 간주하지 않는다. 원본 앱 가져오기·전체 백업·양방향 호환은 미검증이다.
+- 제안: 공통 사례·풍수 작업 화면·JSON 교환을 1차로 만들고 원본 계산 모듈을 확보하면 도구별로 연결. 단계 순서와 화면 방향은 사용자 확인 전 초안이다.
+- 검증: 현공 계산, 주역 자료, PC/모바일 필수 DOM ID 177개 검사 통과. 공개 PC 화면 관찰. 새 UI·제품 계산 코드는 변경하지 않았다.
+- 관련 파일: `PRODUCT.md`, `docs/superpowers/specs/2026-12-03-chartcast-integration-design.md`, `RESULT.md`
+- 동기화: 작업 전 `git pull --ff-only` 완료. 문서만 명시해 커밋·푸시하고 결과를 후속 항목에 기록한다.
+- 남은 일: 1차 범위와 설계 확인, 구현 계획, 원본 계산 모듈/연동 명세 및 합성 기준 명반 확보. 새 화면·실기기 센서 미검증.
+- 작업자: Codex
+
 ## 2026-12-01 — gemini-frontend-design 9차 글자·카드 정리
 
 - 무엇: google-gemini/demolab `gemini-frontend-design` 규칙(Apache-2.0)으로 `compass.html`·`compass-mobile.html`·`index.html`·`src/astryx-bridge.css`·`src/iching-circle.css`의 글자 크기 526곳을 13px(.8125rem)·14px·16px·20px 단계로 맞췄다(1.5rem 이상 제목과 궁반·성반·나침반 도형 라벨은 그대로). 글자 토큰도 2xs·xs·sm 13px, lg 16px, xl 20px로 덮어썼다. 카드 안 카드(설명 카드)는 테두리·그림자를 빼되 위쪽 2px 상태색(빨강·금색)은 남겼다. 주역 칩은 '·'로 잇는 글자로, 눈썹 글자 자간은 0. 13px로 커진 모바일 7단계 막대는 줄바꿈 대신 가로로 밀고, 지금 단계가 보이게 스크롤한다(`compass-app.js`). 전환 7곳을 240ms 이하 ease-out으로. 센서 반응 전환(72ms·90ms)과 eunho-fx는 그대로.
