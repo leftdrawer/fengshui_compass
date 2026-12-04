@@ -1,31 +1,15 @@
 # 현재 단계 결과
 
-- 날짜: 2026-12-03 (클라이언트 기준, Asia/Seoul)
+- 날짜: 2026-12-04 KST
 - 작업자: Codex
-- 단계: 승인된 1차 구현·검증·main 동기화·공개 배포 확인 완료
+- 한 일: 커서 전용 EunhoFX 연결 제거. 사용자 폰·태블릿 우선 선호를 DESIGN.md에 기록.
+- 변경 파일: compass.html, compass-mobile.html, CHANGELOG.md, DESIGN.md.
+- 검증: 로컬 Chromium 1440/1024/390px 및 일반 모션 PC에서 커서 효과 0, 페이지 오류·가로 넘침 0. npm test: 모델 16개 및 현공·주역·DOM ID 검사 통과. 센서/방위/저장 JS 미변경.
+- 증거: C:/Users/phlog/Documents/Codex/2026-09-03/goal-read-https-chatcut-io-chatgpt/cursor-effects-verification/ 및 cursor-effects-verification-normal/.
+- 다음 단계: 작업 브랜치 변경 검토 후 프로젝트 규칙에 따른 운영 반영. 이번 제거와 별도로 새 시각 효과 적용안은 아직 설계 단계.
+- 동기화/막힌 점: 작업 브랜치에서 커밋·push 대상으로 준비. main 병합·운영 배포는 아직 하지 않음. 실제 동기화 결과는 C:/AI Projects/RESULT.md에 기록.
 
-## 한 일
+## 운영 반영 승인
 
-- 풍수 분석·사례 기록·주역 자료·자료 교환을 구현했다. 기존 현공/주역 계산과 원본 보존 파일은 유지했다.
-- 인물/주택/사례를 IndexedDB로 저장하고 탭별 작업 사본으로 방향값 혼입을 막았다. 전환은 저장 후 다시 연다. 기존 localStorage는 1회 사본으로 보존한다.
-- 만상유서 v5 검토·중복·충돌·원본 보관·이름/메모 부분 재출력과 전체 백업 복원/직전 사본을 구현했다. 저장 실패 때 읽기 백업, 충돌 때 새 사례 보관 경로가 있다.
-- 독립 검토의 중요한 문제를 회귀 시험과 함께 수정했다. Node 16개+현공/주역/DOM, Windows Chromium 51개 통과. Linux 기준 생성 run `47140594309`와 일반 비교 run `47141242219` 모두 통과했다.
-- 코드·기준 커밋 `c7b3612`를 main에 fast-forward하고 push했다. GitHub Pages built를 확인했다. 공개 PC 1440px·모바일 390px에서 네 화면을 열어 오류·가로 넘침 0을 확인했으며 핵심 파일 7개의 줄바꿈 정규화 SHA-256이 로컬과 일치했다.
-
-## 산출 파일
-
-- `src/workspace-model.js`, `workspace-store.js`, `workspace-ui.js`, `workspace.css` — 데이터/저장/화면.
-- `docs/superpowers/plans/2026-12-03-workspace.md` — 승인 구현 계획.
-- `docs/verification/2026-12-04-workspace.md` — 검증 범위·화면 가이드·예외.
-- `.gridlines/2026-12-04-workspace/` — 원본 프로젝트에 보관한 로컬 합성 화면·정렬 캡처·공개 검증(git 제외).
-- 공개 앱: https://leftdrawer.github.io/fengshui_compass/
-
-## 다음 작업
-
-- 원본 계산 모듈·공식 연동 명세·개인정보 없는 기준 명반 확보 후 술법별 통합을 진행한다. 원작자 허락은 이미 받았다.
-
-## 막힌 점·미검증
-
-- 원본 소스·계산 API/SDK 미확보. 원본 앱 실행·가져오기·전체 백업·양방향 호환 미검증.
-- 새 화면 1440/390을 확인했다. 실기기 센서·VoiceOver/NVDA는 미검증이며 두 저장본 나란히 비교는 후속 확장이다. 전체 술법 이식 완료로 표현하지 않는다.
-- 동기화: main과 원격에 구현·기준 반영 완료. 마지막 기록 커밋은 실행 코드를 변경하지 않는다.
+- 2026-12-04 사용자 승인 완료. 이 브랜치에서 PR 검사 후 main 병합·기존 배포 경로 적용.
+- 최신 배포 상태·실제 응답 검증은 C:/AI Projects/cursor-effects-deployment-2026-12-04.md를 참조. 앞의 승인 대기 상태는 해소됨.
