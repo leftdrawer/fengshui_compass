@@ -785,10 +785,6 @@
 (function(){
   if(!window.EunhoFX) return;
   var FX = window.EunhoFX, $ = function(id){ return document.getElementById(id); };
-  FX.auto({
-    magnetic: 'button.primary',                             // Magnetic UI (마우스 화면만)
-    light: '.chart-card, .case-setup, .analysis-card, .advisor-card, .tour-card'  // 커서 빛 (마우스 화면만)
-  });
   // Border beam: '나침반 켜기' 단추 둘레의 빛 (측정이 시작되면 꺼짐)
   var start = $('startSensor');
   if(start){ var sb = FX.beam(start, {variant:'sm'}); start.addEventListener('click', function(){ setTimeout(function(){ sb.off(); }, 400); }); }
