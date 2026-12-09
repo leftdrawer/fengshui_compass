@@ -27,4 +27,4 @@
 - [x] tests/visual/comparison.spec.mjs: 비교·필터·복사·원본 보존·경계각·모바일 키보드/넘침 실패 확인.
 - [x] 두 HTML 로더, src/workspace-ui.js, src/workspace.css를 수정하고 기존 텍스트/상태를 보존.
 - [x] 브라우저 회귀, 390/1440 밝은/어두운 비교 창을 렌더 확인.
-- [ ] 변경 로그·RESULT·검증 기록 후 작업 브랜치 커밋, 독립 최종 검토.
+- [x] 변경 로그·RESULT·검증 기록 후 작업 브랜치 커밋, 독립 최종 검토. 분석 화면 직접 비교 진입을 RED→GREEN으로 보완, 최종 Node 23/Chromium 25 통과.

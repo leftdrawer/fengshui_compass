@@ -16,6 +16,22 @@ async function open(page,path='/compass.html?force=desktop'){
  await page.getByRole('button',{name:'사례 기록',exact:true}).click();
 }
 async function state(page){return page.evaluate(async()=>{const store=await EunhoWorkspaceStore.open();const data=await store.read();store.close();return data;});}
+
+for(const width of [390,1440])test(`comparison from analysis leaves an unsaved direction and the stored revision untouched at ${width}`,async({page})=>{
+ await page.setViewportSize({width,height:900});await open(page,width===390?'/compass-mobile.html?force=mobile':'/compass.html?force=desktop');await page.getByRole('button',{name:'풍수 분석',exact:true}).click();
+ const before=await state(page);
+ await page.locator('#headingNumber').fill('225');await page.locator('#headingNumber').press('Enter');
+ const working=await page.evaluate(()=>CompassWorkspaceBridge.capture());
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.getByRole('button',{name:'저장본 비교',exact:true}).scrollIntoViewIfNeeded();
+ await page.screenshot({path:`.qa/analysis-compare-entry-${width}.png`});
+ await page.getByRole('button',{name:'저장본 비교',exact:true}).click();
+ const dialog=page.getByRole('dialog',{name:'저장한 풍수 작업 비교'});await expect(dialog).toBeVisible();
+ await expect(dialog.locator('[data-compare-row="heading"]')).toContainText('180°');
+ await page.keyboard.press('Escape');
+ expect(await state(page)).toEqual(before);expect(await page.evaluate(()=>CompassWorkspaceBridge.capture())).toEqual(working);
+ await expect(page.locator('#headingNumber')).toHaveValue('225.0');await expect(page.locator('#workspace-analysis')).toBeVisible();
+});
 test('compare saved work, switch/filter, and close without altering any stored value',async({page})=>{
  await open(page);const before=await state(page);
  const trigger=page.getByRole('button',{name:'저장본 비교',exact:true});await trigger.click();

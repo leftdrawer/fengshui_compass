@@ -2,6 +2,8 @@
 
 ## 2026-12-10 — 저장본 비교·복사
 
+- 최종 검토: 분석 화면에서 직접 비교를 열도록 보완해 미저장 방향과 DB revision을 유지한다. 독립 검토 완료, Node 23·Chromium 25 통과. 원격 작업 브랜치와 PR https://github.com/leftdrawer/fengshui_compass/pull/11 동기화. 첫 구현의 Linux 전체 시각 CI 성공. 아래의 검토·push 대기 상태는 이 기록으로 갱신한다.
+
 - 작업자: Codex
 - 한 일: 두 저장본 입력/9궁 비교, 차이 필터, 독립 복사. 원본 변경과 저장 공간 부족 처리. 기존 엔진·저장 형식·개인 자료 변경 없음.
 - 산출물: `src/workspace-comparison.js`, `src/workspace-comparison-ui.js`, 작업 UI/스타일/HTML 로더, 신규 단위·브라우저 테스트.
