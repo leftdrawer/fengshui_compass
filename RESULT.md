@@ -1,5 +1,17 @@
 # 현재 단계 결과
 
+## 2026-12-10 — 저장본 비교·복사
+
+- 작업자: Codex
+- 한 일: 두 저장본 입력/9궁 비교, 차이 필터, 독립 복사. 원본 변경과 저장 공간 부족 처리. 기존 엔진·저장 형식·개인 자료 변경 없음.
+- 산출물: `src/workspace-comparison.js`, `src/workspace-comparison-ui.js`, 작업 UI/스타일/HTML 로더, 신규 단위·브라우저 테스트.
+- 검증: Node 23개 및 계산/DOM 검사, Chromium 작업 흐름 23개 통과. 390/1440px PC/모바일 진입, 밝은/어두운 모드와 긴 이름·미입력·경계각 확인. `docs/verification/2026-12-10-comparison.md` 참고.
+- 경로: `C:/Users/phlog/.codex/worktrees/dec10-reliability/fengshui_compass`, 브랜치 `codex/dec10-property-comparison`.
+- 다음 단계: 독립 검토, 작업 브랜치 커밋·원격 push. main 병합·공개 배포는 구체적인 결과를 보고 결정.
+- 막힌 점: 없음. 실기기 센서/iOS Safari/화면 읽기 프로그램 미검증.
+
+## 이전 배포 기록 (2026-12-04)
+
 - 날짜: 2026-12-04 KST
 - 작업자: Codex
 - 한 일: 커서 전용 EunhoFX 연결 제거. 사용자 폰·태블릿 우선 선호를 DESIGN.md에 기록.
