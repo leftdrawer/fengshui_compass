@@ -16,5 +16,7 @@ blob-report/
 playwright/.cache/
 .superpowers/
 .gridlines/
+.qa/
+playwright.local.config.mjs
 .impeccable/review/
 tests/visual/baselines/*-win32.png

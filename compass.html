@@ -402,12 +402,12 @@
   </style>
   <style>.fn-mark{font-size:.68em;font-weight:650;color:var(--muted,#6A6A72);margin-left:1px;line-height:0;position:relative;top:-.35em}.fn-list{list-style:none;margin:12px 0 0;padding:8px 0 0;border-top:1px solid var(--line,#E0E0E4);color:var(--muted,#6A6A72);font-size:.8125rem;line-height:1.5}.fn-list li{margin:1px 0}</style>
 <link rel="stylesheet" href="./src/astryx-bridge.css?v=141">
-<link rel="stylesheet" href="./src/workspace.css?v=1">
+<link rel="stylesheet" href="./src/workspace.css?v=2">
 </head>
 <body>
   <script>
     (()=>{
-      const moduleSources=['./src/workspace-model.js?v=1','./src/workspace-store.js?v=1','./src/workspace-ui.js?v=1','./src/term-footnotes.js?v=136','./src/xuankong-engine.js?v=136','./src/xuankong-temporal.js?v=136','./src/xuankong-beginner-guide.js?v=136','./src/xuankong-onboarding.js?v=136','./src/xuankong-direction-semantics.js?v=136','./src/xuankong-home-advisor.js?v=136','./src/xuankong-goal-directions.js?v=136','./src/xuankong-s-core.js?v=136','./src/xuankong-explanations.js?v=136','./src/compass-professional-data.js?v=136','./src/dual-star-guidance.js?v=136','./src/verse-explanations.js?v=136','./src/placement-advice-engine.js?v=136','./src/orientation-helper.js?v=136','./src/iching-circle.js?v=136','./src/iching-circle-ui.js?v=136'];
+      const moduleSources=['./src/workspace-model.js?v=1','./src/workspace-store.js?v=1','./src/workspace-ui.js?v=2','./src/term-footnotes.js?v=136','./src/xuankong-engine.js?v=136','./src/workspace-comparison.js?v=1','./src/workspace-comparison-ui.js?v=1','./src/xuankong-temporal.js?v=136','./src/xuankong-beginner-guide.js?v=136','./src/xuankong-onboarding.js?v=136','./src/xuankong-direction-semantics.js?v=136','./src/xuankong-home-advisor.js?v=136','./src/xuankong-goal-directions.js?v=136','./src/xuankong-s-core.js?v=136','./src/xuankong-explanations.js?v=136','./src/compass-professional-data.js?v=136','./src/dual-star-guidance.js?v=136','./src/verse-explanations.js?v=136','./src/placement-advice-engine.js?v=136','./src/orientation-helper.js?v=136','./src/iching-circle.js?v=136','./src/iching-circle-ui.js?v=136'];
       const loadScript=src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(new Error(`불러오지 못했습니다: ${src}`));document.body.append(script)});
       let appLoadPromise=null;
       const loadMainApp=()=>appLoadPromise||(appLoadPromise=(async()=>{

@@ -3,8 +3,8 @@
   "private": true,
   "description": "은호당 현공비성 풍수 나침반",
   "scripts": {
-    "test": "node --test tests/workspace-model.test.cjs && node scripts/check-engine.mjs && node scripts/check-iching.mjs && node scripts/check-dom-ids.mjs",
-    "test:workspace": "playwright test workspace.spec.mjs",
+    "test": "node --test tests/workspace-model.test.cjs tests/workspace-comparison.test.cjs && node scripts/check-engine.mjs && node scripts/check-iching.mjs && node scripts/check-dom-ids.mjs",
+    "test:workspace": "playwright test workspace.spec.mjs comparison.spec.mjs",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots"
   },

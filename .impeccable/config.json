@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/workspace.css"
+        ],
+        "createdAt": "2026-12-10T09:12:36.270Z",
+        "reason": "Codex: src/workspace.css:26 marks role=alert error text with a 3px status border; it is an existing status indicator, not decorative card styling."
+      }
+    ]
+  }
+}
