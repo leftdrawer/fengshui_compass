@@ -1,5 +1,9 @@
 # 변경 이력 (fengshui_compass)
 
+## 2026-12-10 — Impeccable 예외 원격 동기화
+
+- `side-tab` 오탐 예외 설정과 변경 이력을 커밋 `d4c1663`으로 기존 PR #11 브랜치에 push했다. 후크 상태에서 `side-tab=* [src/workspace.css]` 범위를 확인했고 화면 소스 수정은 없다. 작업자: Codex.
+
 ## 2026-12-10 — Impeccable 오류 표시 오탐 예외
 
 - `src/workspace.css:26`의 3px 시작 테두리는 `role="alert"` 오류 문단의 기존 상태 표시로 확인했다. 카드 장식으로 분류한 `side-tab` 경고를 해당 CSS 파일에 한정해 `ignore-value`로 예외 처리했다. 화면 코드는 바꾸지 않았다.

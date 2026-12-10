@@ -1,5 +1,11 @@
 # 현재 단계 결과
 
+## 2026-12-10 — Impeccable 경고 검토
+
+- 작업자: Codex. 기존 `role="alert"` 오류 문단의 3px 시작 테두리를 카드 장식 오탐으로 판단했다. `src/workspace.css`의 `side-tab` 경고만 `.impeccable/config.json`에 예외로 기록했다.
+- 검증: 후크 상태에서 파일 범위 확인. PR #11 브랜치에 커밋 `d4c1663` push 성공. 화면 소스 변경 없음.
+- 다음 단계: PR 검토. 막힌 점: 없음.
+
 ## 2026-12-10 — 저장본 비교·복사
 
 - 최종 검토: 분석 화면에서 직접 비교를 열도록 보완해 미저장 방향과 DB revision을 유지한다. 독립 검토 완료, Node 23·Chromium 25 통과. 원격 작업 브랜치와 PR https://github.com/leftdrawer/fengshui_compass/pull/11 동기화. 첫 구현의 Linux 전체 시각 CI 성공. 아래의 검토·push 대기 상태는 이 기록으로 갱신한다.
