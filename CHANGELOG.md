@@ -1,5 +1,11 @@
 # 변경 이력 (fengshui_compass)
 
+## 2026-12-14 — Impeccable 오류 문구 오탐 처리
+
+- src/workspace.css:26의 side-tab 경고를 검토했다. 해당 3px 선은 카드 장식이 아닌 .ws-error 오류 문구의 의도적 표시다.
+- impeccable hooks ignore-value side-tab "*" --file src/workspace.css로 이 파일의 해당 규칙만 예외 처리했다. CSS와 제품 동작은 변경하지 않았다. 재검사 결과 발견 0건.
+- 관련 파일: .impeccable/config.json, RESULT.md. 작업자: Codex. 원격 동기화는 아래 커밋·푸시 결과에 따른다.
+
 ## 2026-12-04 — 커서 장식 제거 운영 반영 승인
 
 - 사용자 “응 반영해” 승인에 따라 커서 장식 제거분의 커밋·main 병합·기존 경로 배포를 진행한다. 터치·스와이프·실데이터·접근 제한을 유지한다.
