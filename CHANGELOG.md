@@ -1,5 +1,10 @@
 # 변경 이력 (fengshui_compass)
 
+## 2026-12-14 — Impeccable 원격 푸시 보류
+
+- 오탐 예외와 기록은 로컬 main의 커밋 400f932에 저장됐다. 원격 main 푸시는 자동 승인 심사에서 운영 반영의 명시적 승인이 없다는 이유로 거부됐다. 우회하지 않았다.
+- 예외 설정은 로컬에서만 적용된다. 원격 저장소와 배포는 이 단계에서 바뀌지 않았다. 관련 파일: .impeccable/config.json, RESULT.md. 작업자: Codex.
+
 ## 2026-12-14 — Impeccable 오류 문구 오탐 처리
 
 - src/workspace.css:26의 side-tab 경고를 검토했다. 해당 3px 선은 카드 장식이 아닌 .ws-error 오류 문구의 의도적 표시다.
