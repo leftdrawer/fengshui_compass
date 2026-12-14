@@ -1,5 +1,11 @@
 # 변경 이력 (fengshui_compass)
 
+## 2026-12-14 — Impeccable 원격 반영 승인·완료
+
+- 사용자가 SYSTEM 백업 예약과 함께 이 프로젝트의 보류된 두 로컬 커밋 푸시를 명시적으로 승인했다.
+- origin/main에 400f932와 e395889를 푸시했고 e395889 기준 GitHub check-dom-ids·visual 검사 둘 다 성공했다. 보안 발견 코드와 src/workspace.css는 수정하지 않았다.
+- 관련 파일: .impeccable/config.json, RESULT.md. 작업자: Codex.
+
 ## 2026-12-14 — Impeccable 원격 푸시 보류
 
 - 오탐 예외와 기록은 로컬 main의 커밋 400f932에 저장됐다. 원격 main 푸시는 자동 승인 심사에서 운영 반영의 명시적 승인이 없다는 이유로 거부됐다. 우회하지 않았다.
