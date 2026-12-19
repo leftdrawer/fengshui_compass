@@ -1,9 +1,9 @@
 # 현재 단계 결과
 
-- 날짜: 2026-12-14 KST
-- 작업자: Codex
-- 한 일: Impeccable side-tab 경고 1건을 오류 문구 표시선 오탐으로 판정하고 src/workspace.css에 한정한 예외를 기록.
-- 산출 파일: .impeccable/config.json, CHANGELOG.md. src/workspace.css는 변경하지 않음.
-- 검증: impeccable detect --json src/workspace.css → [].
-- 다음 단계: Daybreak 보안 발견은 C:/AI Projects/SECURITY-REVIEW-2026-12-14.md에서 보고만 했으며, 수정은 사용자 결정 후 진행.
-- 원격 동기화: 사용자 승인 후 400f932·e395889를 origin/main에 푸시했다. e395889의 check-dom-ids·visual GitHub 검사가 모두 성공했다. CSS·보안 코드는 바꾸지 않았다.
+- 날짜: 2026-12-20 KST
+- 작업자: Codex / GPT-6
+- 한 일: Astryx Neutral의 탐색 막대와 현재 항목에만 유리 질감을 적용하고 두 진입 HTML의 CSS 캐시 버전을 올렸다.
+- 산출 파일: `src/workspace.css`, `compass.html`, `compass-mobile.html`, `DESIGN.md`, `CHANGELOG.md`.
+- 검증: 계산·계약 테스트 16개 통과. 작업 공간 브라우저 검사 15개가 순차 실행에서 통과했고, 390px·1440px 탐색/오버레이를 포함한다. Impeccable 검사에서 새 발견은 없었다.
+- 다음 단계: GitHub Actions에서 Linux 시각 기준을 생성해 검토하고, 브랜치 동기화 및 운영 화면을 확인한다.
+- 막힌 점: Linux 기준 이미지는 아직 갱신되지 않았다. Daybreak 보안 보고는 `C:/AI Projects/SECURITY-REVIEW-2026-12-14.md`를 참고한다.

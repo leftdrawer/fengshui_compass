@@ -1,5 +1,11 @@
 # 변경 이력 (fengshui_compass)
 
+## 2026-12-20 — 탐색 막대 유리 질감 정돈
+
+- 사용자 지시에 따라 기존 구조를 유지하며 Astryx Neutral 탐색 막대에만 반투명 면과 현재 항목의 윗면 반사를 적용했다. 두 진입 HTML의 `workspace.css` 버전을 올려 배포 후 새 스타일을 받게 했다.
+- 계산·계약 테스트 16개와 브라우저 작업 공간 테스트 15개가 순차 실행에서 통과했다(390px·1440px 탐색/오버레이 포함). Linux 시각 기준은 별도 검토한다. 관련 파일: `src/workspace.css`, `compass.html`, `compass-mobile.html`, `DESIGN.md`, `RESULT.md`.
+- 작업자: Codex / GPT-6. 원격 동기화와 운영 반영 결과는 후속 기록에 남긴다.
+
 ## 2026-12-14 — Impeccable 원격 반영 승인·완료
 
 - 사용자가 SYSTEM 백업 예약과 함께 이 프로젝트의 보류된 두 로컬 커밋 푸시를 명시적으로 승인했다.
