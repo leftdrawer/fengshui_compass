@@ -1,5 +1,10 @@
 # 변경 이력 (fengshui_compass)
 
+## 2026-12-20 — 나침반 디자인 운영 반영 확인
+
+- Linux 기준 반영 커밋 `4fa17cc`의 GitHub Actions 일반 시각 검사 `50509462997`과 DOM 검사 `50509463044`가 성공했다. 분리 브랜치를 `main`에 빠른 전진 병합해 `origin/main`으로 푸시했다.
+- GitHub Pages 기본 주소의 HTTP 200 응답에서 `workspace.css?v=2`를, CSS 응답에서 `--ws-glass`를 다시 읽어 확인했다. 관련 파일: `RESULT.md`. 작업자: Codex / GPT-6. 원격 동기화 성공.
+
 ## 2026-12-20 — 탐색 막대 유리 질감 정돈
 
 - 사용자 지시에 따라 기존 구조를 유지하며 Astryx Neutral 탐색 막대에만 반투명 면과 현재 항목의 윗면 반사를 적용했다. 두 진입 HTML의 `workspace.css` 버전을 올려 배포 후 새 스타일을 받게 했다.
