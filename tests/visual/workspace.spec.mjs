@@ -45,6 +45,37 @@ test('import review, idempotence, conflicts and raw-field preservation',async({p
   const s=await state(page);expect(s.people[0].note).toBe('변경 메모');expect(s.people).toHaveLength(1);expect(s.batches[1].raw.future.keep).toBe(true);
   const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'만상유서 JSON 내려받기'}).click();expect((await downloaded).suggestedFilename()).toMatch(/chartcast-exchange/);
 });
+for(const action of ['전체 백업 내려받기','백업 복원 검토'])test('unnamed analysis survives '+action,async({page})=>{
+  await page.setViewportSize({width:action==='전체 백업 내려받기'?390:1440,height:850});
+  await open(page);
+  const before=await state(page);
+  expect(before.activeCaseId).toBeFalsy();
+  await page.locator('#headingNumber').fill('123.4');
+  await page.locator('#headingNumber').press('Enter');
+  await nav(page,'자료 교환');
+  await page.getByLabel('복원할 은호당 백업 JSON').setInputFiles(file(before));
+  const files=[];
+  page.on('download',d=>files.push(d.suggestedFilename()));
+  await page.getByRole('button',{name:action,exact:true}).click();
+  await expect(page.locator('#ws-error')).toContainText('사례로 저장');
+  await expect(page.locator('#ws-error')).toBeInViewport();
+  await expect(page.locator('#ws-review')).not.toBeVisible();
+  expect(files).toEqual([]);
+  expect(await state(page)).toEqual(before);
+  const saved=page.waitForEvent('download');
+  await page.getByRole('button',{name:'저장된 자료 백업'}).click();
+  expect((await saved).suggestedFilename()).toContain('saved-backup');
+  await nav(page,'풍수 분석');
+  await expect(page.locator('#headingNumber')).toHaveValue('123.4');
+  await saveAs(page,'입력 보존');
+  await nav(page,'자료 교환');
+  const full=page.waitForEvent('download');
+  await page.getByRole('button',{name:'전체 백업 내려받기'}).click();
+  const chunks=[];
+  for await(const chunk of await (await full).createReadStream())chunks.push(chunk);
+  const backup=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  expect(Number(backup.properties[0].snapshot.values['xuankong-compass-draft-heading'])).toBeCloseTo(123.4,9);
+});
 test('backup replaces atomically and retains the previous collection',async({page})=>{
   await open(page);await importSample(page);await page.getByRole('button',{name:'검토한 자료 반영'}).click();await expect(page.locator('#ws-review')).not.toBeVisible();const before=await state(page);const incoming=structuredClone(before);incoming.cases[0].title='복원된 가상 사례';
   await page.getByLabel('복원할 은호당 백업 JSON').setInputFiles(file(incoming));await page.getByRole('button',{name:'백업 복원 검토'}).click();await page.getByRole('button',{name:'검토한 자료 반영'}).click();await expect(page.locator('#workspace-analysis')).toBeVisible();await expect.poll(async()=> (await state(page)).cases[0].title).toBe('복원된 가상 사례');
