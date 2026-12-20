@@ -10,10 +10,20 @@
   const el=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;};
   const button=(label,fn,cls='ws-button')=>{const b=el('button',cls,label);b.type='button';b.addEventListener('click',()=>run(fn));return b;};
   const msg=(text,failed=false)=>{(failed?error:status).textContent=text;if(!failed)error.textContent='';};
-  function failure(e){const text=e?.name==='QuotaExceededError'?'이 브라우저의 저장 공간이 부족합니다. 입력은 그대로 두었습니다. 기존 백업을 내려받고 저장 공간을 확인해 주세요.':e?.message||'작업을 완료하지 못했습니다. 다시 시도해 주세요.';if(dialog?.open)dialogError.textContent=text;else msg(text,true);}
+  function failure(e){const text=e?.name==='QuotaExceededError'?'이 브라우저의 저장 공간이 부족합니다. 입력은 그대로 두었습니다. 기존 백업을 내려받고 저장 공간을 확인해 주세요.':e?.message||'작업을 완료하지 못했습니다. 다시 시도해 주세요.';if(dialog?.open)dialogError.textContent=text;else{status.textContent='';msg(text,true);error.scrollIntoView({block:'center',behavior:'instant'});}}
   async function run(fn){if(busy)return;busy=true;document.body.classList.add('ws-busy');try{await fn();}catch(e){failure(e);}finally{busy=false;document.body.classList.remove('ws-busy');}}
   function requireStore(){if(!store)throw Error('사례 저장소를 사용할 수 없습니다. 브라우저 저장 설정을 확인한 뒤 새로고침해 주세요.');}
   function capture(){return root.CompassWorkspaceBridge.capture();}
+  function checkBackupInput(){
+    if(dirty)throw Error('입력 중인 사례 정보를 먼저 저장해 주세요.');
+    if(!activeCase&&JSON.stringify(capture())!==baseline){
+      throw Error('아직 저장하지 않은 분석이 있습니다. ‘풍수 분석’에서 ‘사례로 저장’을 눌러 보관한 뒤 다시 시도해 주세요.');
+    }
+  }
+  function checkSnapshot(){
+    checkBackupInput();
+    if(activeCase&&JSON.stringify(capture())!==baseline)throw Error('검토 중에 분석이 변경되었습니다. 검토를 닫고 작업을 저장한 뒤 다시 시도해 주세요.');
+  }
   function rememberActive(caseId,propertyId){try{sessionStorage.setItem('eunhodang-active-work',JSON.stringify({caseId,propertyId}));}catch{/* 저장이 차단되면 마지막 전역 선택을 사용한다. */}}
   function fingerprint(s,id){const c=s.cases.find(x=>x.id===id);return c?JSON.stringify({title:c.title,note:c.note,tags:c.tags,personIds:c.personIds,people:c.personIds.map(id=>s.people.find(p=>p.id===id))}):null;}
   async function prepare(){
@@ -86,10 +96,10 @@
       },async()=>{const accepted=Object.values(choices).filter(v=>v!=='skip').length;if(!accepted)throw Error('반영할 자료가 없습니다. 검토 창을 닫거나 반영 방법을 바꿔 주세요.');state=await store.mutate(s=>{if(s.revision!==revision)throw Error('검토 중 자료가 변경되었습니다. 닫고 다시 검토해 주세요.');return M.applyChartcast(s,M.previewChartcast(text,s),choices);});dialog.close();renderBatches();msg(`${accepted}건의 인물 자료를 반영했습니다. 사례 기록에서 확인하세요.`);});
     },'ws-button ws-primary'));const original=el('a','ws-link','만상유서 공식 변환기 열기 ↗');original.href='https://chartcast.myzenstar.com/import/offline.html';original.target='_blank';original.rel='noopener noreferrer';source.append(original);
     const output=el('section','ws-exchange-section');output.append(el('h3','','만상유서 형식으로 내보내기'),el('p','ws-muted','가져온 묶음의 이름·메모 변경을 반영합니다. 원본의 미지원 항목도 보존합니다. 새로 만든 인물이나 생일·성별을 바꾼 인물은 전체 백업으로 보관하세요.'));batchSelect=field(output,'가져온 자료 묶음','select','',[]);output.append(button('만상유서 JSON 내려받기',async()=>{await refreshState();download(M.exportChartcast(state,batchSelect.value),`chartcast-exchange-${stamp()}.json`);msg('만상유서 형식 파일을 내려받았습니다. 원본 앱에서 가져오기는 아직 검증되지 않았습니다.');}));output.append(el('p','ws-muted','명반 계산 엔진은 포함하지 않습니다. 원본 앱의 가져오기와 전체 백업 호환은 미검증입니다.'));
-    const backup=el('section','ws-exchange-section');backup.append(el('h3','','전체 사례 백업'),el('p','ws-muted','인물, 주택, 풍수 작업, 가져온 원본을 하나의 파일로 보관합니다. 파일에 개인정보가 포함될 수 있으므로 안전한 곳에 저장하세요.'));backup.append(button('전체 백업 내려받기',async()=>{if(dirty)throw Error('입력 중인 사례 정보를 먼저 저장해 주세요.');if(activeCase)await saveActive();await refreshState();download(state,`eunhodang-backup-${stamp()}.json`);msg('전체 사례 백업을 내려받았습니다.');},'ws-button ws-primary'));
+    const backup=el('section','ws-exchange-section');backup.append(el('h3','','전체 사례 백업'),el('p','ws-muted','인물, 주택, 풍수 작업, 가져온 원본을 하나의 파일로 보관합니다. 파일에 개인정보가 포함될 수 있으므로 안전한 곳에 저장하세요.'));backup.append(button('전체 백업 내려받기',async()=>{checkBackupInput();if(activeCase)await saveActive();await refreshState();checkSnapshot();download(state,`eunhodang-backup-${stamp()}.json`);msg('전체 사례 백업을 내려받았습니다.');},'ws-button ws-primary'));
     backup.append(button('저장된 자료 백업',async()=>{await refreshState();download(state,`eunhodang-saved-backup-${stamp()}.json`);msg('이미 저장된 자료를 내려받았습니다. 현재 미저장 작업과 입력 중인 사례 정보는 포함하지 않습니다.');}));
-    const restore=field(backup,'복원할 은호당 백업 JSON','file');restore.accept='.json,application/json';backup.append(button('백업 복원 검토',async()=>{if(dirty)throw Error('입력 중인 사례 정보를 먼저 저장해 주세요.');const incoming=M.parseBackup(await readFile(restore,Infinity));if(activeCase)await saveActive();await refreshState();const revision=state.revision;
-      review('전체 백업 복원',body=>{body.append(el('p','',`현재 사례 ${state.cases.length}건을 백업의 사례 ${incoming.cases.length}건, 인물 ${incoming.people.length}명, 주택 ${incoming.properties.length}곳으로 바꿉니다.`),el('p','ws-muted','현재 자료는 복원 직전 사본으로 한 번 더 보관합니다. 자료 교환에서 내려받을 수 있습니다.'));},async()=>{await store.replace(incoming,revision);rememberActive(incoming.activeCaseId,incoming.activePropertyId);reloadAllowed=true;location.reload();});
+    const restore=field(backup,'복원할 은호당 백업 JSON','file');restore.accept='.json,application/json';backup.append(button('백업 복원 검토',async()=>{checkBackupInput();const incoming=M.parseBackup(await readFile(restore,Infinity));if(activeCase)await saveActive();await refreshState();checkSnapshot();const revision=state.revision;
+      review('전체 백업 복원',body=>{body.append(el('p','',`현재 사례 ${state.cases.length}건을 백업의 사례 ${incoming.cases.length}건, 인물 ${incoming.people.length}명, 주택 ${incoming.properties.length}곳으로 바꿉니다.`),el('p','ws-muted','현재 자료는 복원 직전 사본으로 한 번 더 보관합니다. 자료 교환에서 내려받을 수 있습니다.'));},async()=>{checkSnapshot();await store.replace(incoming,revision);rememberActive(incoming.activeCaseId,incoming.activePropertyId);reloadAllowed=true;location.reload();});
     }));backup.append(button('복원 전 자료 내려받기',async()=>{requireStore();const previous=await store.readPrevious();if(!previous)throw Error('아직 백업을 복원한 기록이 없습니다.');download(previous,`eunhodang-before-restore-${stamp()}.json`);msg('직전 복원 전 자료를 내려받았습니다.');}));grid.append(source,output,backup);panels.exchange.append(grid);}
   function renderBatches(){const selected=batchSelect.value;batchSelect.replaceChildren();if(!state.batches.length){const o=el('option','','가져온 자료가 없습니다');o.value='';batchSelect.append(o);}for(const b of [...state.batches].reverse()){const o=el('option','',`${new Date(b.importedAt).toLocaleString('ko-KR')} · ${b.links.length}명`);o.value=b.id;batchSelect.append(o);}if([...batchSelect.options].some(o=>o.value===selected))batchSelect.value=selected;}
   async function start(){if(started)return;started=true;shell();buildCases();buildExchange();refreshContext();baseline=JSON.stringify(capture());if(prepareError)failure(prepareError);else msg('작업과 사례는 이 브라우저에 보관됩니다.');

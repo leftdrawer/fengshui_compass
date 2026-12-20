@@ -23,7 +23,7 @@ body.has-workspace{background:var(--bg)}
 .ws-busy .ws-button{cursor:wait}
 .ws-message,.ws-error{margin:var(--spacing-2) 0;font-size:var(--text-supporting-size);overflow-wrap:anywhere}
 .ws-message{color:var(--muted)}
-.ws-error{color:var(--st-bad,var(--ink));border-inline-start:3px solid currentColor;padding-inline-start:var(--spacing-3)}
+.ws-error{color:var(--st-bad,var(--ink));font-weight:600;line-height:1.55;word-break:keep-all}
 .ws-error:empty{display:none}
 .ws-page-head,.ws-analysis-title{margin:var(--spacing-6) 0}
 .ws-panel h2{margin:0 0 var(--spacing-2);font-size:1.5rem;line-height:1.35}
